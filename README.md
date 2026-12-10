@@ -173,6 +173,7 @@ El proyecto se verifica con:
 npm run typecheck
 npm run lint
 npm run build
+npm audit
 ```
 
 Además, se ha auditado el resultado en navegador a **390, 834, 1440, 1920 y 3840 px** de ancho, comprobando:
@@ -223,6 +224,20 @@ No se necesita ninguna clave secreta ni servicio externo: el contacto es un `mai
 - Metadata, Open Graph, JSON-LD de persona, sitemap y robots.
 - Cabeceras de seguridad configuradas en `next.config.ts`.
 - 3D decorativo con fallback y presupuesto de rendimiento adaptativo.
+
+## Seguridad
+
+El proyecto es un sitio estático: no tiene backend propio, autenticación, base de datos, formularios ni APIs que reciban datos de usuarios. Eso reduce la superficie de ataque al mínimo.
+
+- Los `.env` reales están fuera del repositorio; solo se versiona `.env.example`.
+- Las variables privadas se configuran en Vercel, nunca en el código.
+- Cabeceras de seguridad en `next.config.ts`: CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y `Cross-Origin-Opener-Policy`.
+- Los enlaces externos usan `rel="noreferrer noopener"`.
+- El único HTML inyectado es el JSON-LD estático de la página, sin datos de usuario.
+- El contacto es un `mailto:` directo: no hay formulario ni endpoint que pueda ser abusado.
+- `npm audit` se ejecuta como parte de la revisión de dependencias.
+
+La CSP usa `'unsafe-inline'` para scripts y estilos porque Next.js los inyecta en la hidratación. Para una CSP estricta con nonces haría falta renderizado dinámico o un proxy; en este portfolio estático se ha priorizado una política base que bloquea orígenes externos sin romper la experiencia.
 
 ## Contacto
 
