@@ -23,10 +23,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# env
-.env
-.env.local
-.env.*.local
+# env (ignora todos los entornos reales; solo se versiona el ejemplo)
+.env*
+!.env.example
 
 # vercel
 .vercel
